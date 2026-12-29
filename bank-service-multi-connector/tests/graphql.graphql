@@ -1,0 +1,11 @@
+query ClientsEtComptes {
+  customers { id username identityRef firstname lastname }
+  bankAccounts { rib amount accountStatus customer { identityRef } }
+}
+# Exécuter séparément
+mutation Virement {
+  addWirerTransfer(dto: {ribFrom:"RIB001",ribTo:"RIB002",amount:100,username:"agent"}) {
+    message transactionFrom { transactionType amount } transactionTo { transactionType amount }
+  }
+}
+query Historique { getTransactions(dto:{rib:"RIB001"}) { amount transactionType createdAt } }

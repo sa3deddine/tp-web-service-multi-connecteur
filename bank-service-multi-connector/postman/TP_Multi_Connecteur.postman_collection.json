@@ -1,0 +1,189 @@
+{
+  "info": {
+    "name": "TP Web Service Multi Connecteur",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8095"
+    }
+  ],
+  "item": [
+    {
+      "name": "REST - clients",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/rest/customer/all"
+      }
+    },
+    {
+      "name": "REST - client par CIN",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/rest/customer?identity=CIN001"
+      }
+    },
+    {
+      "name": "REST - créer client",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/rest/customer/create",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"test\",\n  \"identityRef\": \"CIN003\",\n  \"firstname\": \"Test\",\n  \"lastname\": \"Client\"\n}"
+        }
+      }
+    },
+    {
+      "name": "REST - modifier client",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/rest/customer/update/CIN003",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"test\",\n  \"firstname\": \"Test\",\n  \"lastname\": \"Modifie\"\n}"
+        }
+      }
+    },
+    {
+      "name": "REST - supprimer client de test",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/rest/customer/delete/CIN003"
+      }
+    },
+    {
+      "name": "REST - comptes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/rest/bank/all"
+      }
+    },
+    {
+      "name": "REST - compte par RIB",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/rest/bank?rib=RIB001"
+      }
+    },
+    {
+      "name": "REST - créer compte",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/rest/bank/create",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rib\": \"RIB004\",\n  \"amount\": 300,\n  \"customerIdentityRef\": \"CIN001\"\n}"
+        }
+      }
+    },
+    {
+      "name": "REST - virement",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/rest/transaction/create",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ribFrom\": \"RIB001\",\n  \"ribTo\": \"RIB002\",\n  \"amount\": 100,\n  \"username\": \"agent\"\n}"
+        }
+      }
+    },
+    {
+      "name": "REST - historique",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/rest/transaction?rib=RIB001"
+      }
+    },
+    {
+      "name": "REST - virement refusé (compte bloqué)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/rest/transaction/create",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ribFrom\": \"RIB001\",\n  \"ribTo\": \"RIB003\",\n  \"amount\": 100,\n  \"username\": \"agent\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GraphQL - clients et comptes",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"{ customers { identityRef firstname lastname } bankAccounts { rib amount accountStatus } }\"\n}"
+        }
+      }
+    },
+    {
+      "name": "SOAP - WSDL",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/soap/BankService?wsdl"
+      }
+    },
+    {
+      "name": "SOAP - customers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8"
+          }
+        ],
+        "url": "{{baseUrl}}/api/soap/BankService",
+        "body": {
+          "mode": "raw",
+          "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:bank=\"http://soap.multiconnector.formations.ma/\">\n  <soapenv:Header/>\n  <soapenv:Body><bank:customers/></soapenv:Body>\n</soapenv:Envelope>\n"
+        }
+      }
+    }
+  ]
+}

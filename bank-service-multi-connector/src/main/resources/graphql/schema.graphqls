@@ -1,0 +1,26 @@
+type CustomerDto { id: ID! username: String! identityRef: String! firstname: String lastname: String }
+type UserDto { username: String! firstname: String lastname: String }
+type BankAccountDto { id: ID! rib: String! amount: Float! createdAt: String accountStatus: String customer: CustomerDto }
+type TransactionDto { createdAt: String transactionType: String amount: Float! bankAccount: BankAccountDto user: UserDto }
+type CustomerResponse { message: String customer: CustomerDto }
+type BankAccountResponse { message: String bankAccount: BankAccountDto }
+type TransferResponse { message: String transactionFrom: TransactionDto transactionTo: TransactionDto }
+input AddCustomerRequest { username: String! identityRef: String! firstname: String! lastname: String! }
+input UpdateCustomerRequest { username: String! firstname: String! lastname: String! }
+input AddBankAccountRequest { rib: String! amount: Float! customerIdentityRef: String! }
+input AddWirerTransferRequest { ribFrom: String! ribTo: String! amount: Float! username: String! }
+input GetTransactionListRequest { rib: String! dateFrom: String dateTo: String }
+type Query {
+  customers: [CustomerDto!]!
+  customerByIdentity(identityRef: String!): CustomerDto
+  bankAccounts: [BankAccountDto!]!
+  bankAccountByRib(rib: String!): BankAccountDto
+  getTransactions(dto: GetTransactionListRequest!): [TransactionDto!]!
+}
+type Mutation {
+  createCustomer(dto: AddCustomerRequest!): CustomerResponse
+  updateCustomer(identityRef: String!,dto: UpdateCustomerRequest!): CustomerResponse
+  deleteCustomer(identityRef: String!): String
+  addBankAccount(dto: AddBankAccountRequest!): BankAccountResponse
+  addWirerTransfer(dto: AddWirerTransferRequest!): TransferResponse
+}
